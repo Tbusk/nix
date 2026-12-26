@@ -42,8 +42,15 @@ in
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
 
-  home-manager.users.gearv = { ... }: {
+  home-manager.users.gearv = { lib, pkgs, ... }: {
     home.stateVersion = "26.11";
+
+    home.activation.installLazyVim = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      if [ ! -e "$HOME/.config/nvim" ]; then
+        ${pkgs.git}/bin/git clone --depth 1 https://github.com/LazyVim/starter "$HOME/.config/nvim"
+	rm -rf "$HOME/.config/nvim/.git"
+      fi
+    '';
 
     programs.cursor = {
       enable = true;
@@ -100,9 +107,13 @@ in
 	};
       };
     };
-
-
   };
+
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+  ];
+
+  programs.nix-ld.enable = true;
 
   programs.java = {
     enable = true;
@@ -141,6 +152,14 @@ in
     # editors
     pkgs.vim
     pkgs.neovim
+    pkgs.fd
+    pkgs.fzf
+    pkgs.lazygit
+    pkgs.tree-sitter
+    pkgs.gcc
+    pkgs.gnumake
+    pkgs.unzip
+    pkgs.xclip
 
 
     (pkgs.vscode-with-extensions.override {
