@@ -19,7 +19,7 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.initrd.luks.devices."luks-6b51eb65-f9bd-46f0-940d-f848ee3b61fb".device = "/dev/disk/by-uuid/6b51eb65-f9bd-46f0-940d-f848ee3b61fb";
+  boot.initrd.luks.devices."luks-dc3cfebc-0fa3-43fa-a58a-14a118a4f7ff".device = "/dev/disk/by-uuid/dc3cfebc-0fa3-43fa-a58a-14a118a4f7ff";
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -48,7 +48,7 @@ in
     home.activation.installLazyVim = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       if [ ! -e "$HOME/.config/nvim" ]; then
         ${pkgs.git}/bin/git clone --depth 1 https://github.com/LazyVim/starter "$HOME/.config/nvim"
-	rm -rf "$HOME/.config/nvim/.git"
+	      rm -rf "$HOME/.config/nvim/.git"
       fi
     '';
 
@@ -57,26 +57,26 @@ in
       package = null;
       profiles.default = {
         mutableUserSettings = true;
-	userSettings = {
-	  "files.autoSave" = "afterDelay";
-	  "files.autoSaveDelay" = 1000;
-          "window.autoDetectColorScheme" = false;
-	  "workbench.colorTheme" = "Cursor Dark Midnight";
-	  "workbench.iconTheme" = "material-icon-theme";
-	  "java.jdt.ls.java.home" = "${pkgs.jdk25}/lib/openjdk";
-	  "java.configuration.runtimes" = [
+	      userSettings = {
+          "files.autoSave" = "afterDelay";
+          "files.autoSaveDelay" = 1000;
+                "window.autoDetectColorScheme" = false;
+          "workbench.colorTheme" = "Cursor Dark Midnight";
+          "workbench.iconTheme" = "material-icon-theme";
+          "java.jdt.ls.java.home" = "${pkgs.jdk25}/lib/openjdk";
+          "java.configuration.runtimes" = [
+                  {
+              name = "JavaSE-21";
+              path = "${pkgs.jdk21}/lib/openjdk";
+              default = true;
+            }
             {
-	      name = "JavaSE-21";
-	      path = "${pkgs.jdk21}/lib/openjdk";
-	      default = true;
-	    }
-	    {
-	      name = "JavaSE-25";
-	      path = "${pkgs.jdk25}/lib/openjdk";
-	    }
-	  ];
-	  "redhat.telemetry.enabled" = false;
-	};
+              name = "JavaSE-25";
+              path = "${pkgs.jdk25}/lib/openjdk";
+            }
+          ];
+          "redhat.telemetry.enabled" = false;
+        };
       };
     };
 
@@ -85,26 +85,26 @@ in
       package = null;
       profiles.default = {
         mutableUserSettings = true;
-	userSettings = {
-	  "files.autoSave" = "afterDelay";
-	  "files.autoSaveDelay" = 1000;
-          "window.autoDetectColorScheme" = false;
-	  "workbench.colorTheme" = "Nord";
-	  "workbench.iconTheme" = "material-icon-theme";
-	  "java.jdt.ls.java.home" = "${pkgs.jdk25}/lib/openjdk";
-	  "java.configuration.runtimes" = [
+        userSettings = {
+          "files.autoSave" = "afterDelay";
+          "files.autoSaveDelay" = 1000;
+                "window.autoDetectColorScheme" = false;
+          "workbench.colorTheme" = "Nord";
+          "workbench.iconTheme" = "material-icon-theme";
+          "java.jdt.ls.java.home" = "${pkgs.jdk25}/lib/openjdk";
+          "java.configuration.runtimes" = [
+                  {
+              name = "JavaSE-21";
+              path = "${pkgs.jdk21}/lib/openjdk";
+              default = true;
+            }
             {
-	      name = "JavaSE-21";
-	      path = "${pkgs.jdk21}/lib/openjdk";
-	      default = true;
-	    }
-	    {
-	      name = "JavaSE-25";
-	      path = "${pkgs.jdk25}/lib/openjdk";
-	    }
-	  ];
-	  "redhat.telemetry.enabled" = false;
-	};
+              name = "JavaSE-25";
+              path = "${pkgs.jdk25}/lib/openjdk";
+            }
+          ];
+          "redhat.telemetry.enabled" = false;
+        };
       };
     };
   };
@@ -172,9 +172,9 @@ in
         vscjava.vscode-java-test
         vscjava.vscode-maven
         wakatime.vscode-wakatime
-	pkief.material-icon-theme
-	catppuccin.catppuccin-vsc
-	arcticicestudio.nord-visual-studio-code
+        pkief.material-icon-theme
+        catppuccin.catppuccin-vsc
+        arcticicestudio.nord-visual-studio-code
       ];
     })
 
@@ -189,11 +189,13 @@ in
         vscjava.vscode-java-test
         vscjava.vscode-maven
         wakatime.vscode-wakatime
-	pkief.material-icon-theme
-	catppuccin.catppuccin-vsc
-	arcticicestudio.nord-visual-studio-code
+        pkief.material-icon-theme
+        catppuccin.catppuccin-vsc
+        arcticicestudio.nord-visual-studio-code
       ];
     })
+
+    pkgs.dbeaver-bin
 
     # notes
     pkgs.helixnotes
@@ -212,7 +214,10 @@ in
     pkgs.ivpn-ui
     pkgs.ivpn-service
     # misc
-    pkgs.gearlever
+    pkgs.steam
+
+    # browsers
+    pkgs.ungoogled-chromium
   ];
   
   i18n.extraLocaleSettings = {
@@ -282,6 +287,71 @@ in
           installation_mode = "force_installed";
         };
       };
+
+      Homepage = {
+	      StartPage = "previous-session";
+      };
+
+      SearchEngines = {
+        Default = "SearXNG";
+        Add = [
+          {
+                  Name = "SearXNG";
+            URLTemplate = "http://localhost:8083/search?q={searchTerms}";
+            Method = "GET";
+            Alias = "@searxng";
+          }
+        ];
+      };
+
+      DisableTelemetry = true;
+      DisableFirefoxStudies = true;
+      DisableRemoteImprovements = true;
+
+      AutofillAddressEnabled = false;
+      AutofillCreditCardEnabled = false;
+      DisableFormHistory = true;
+
+      AIControls = {
+        Default = {
+          Value = "blocked";
+	        Locked = true;
+	      };
+      };
+
+      VisualSearchEnabled = false;
+      UserMessaging = {
+        FirefoxLabs = false;
+      };
+
+      FirefoxSuggest = {
+        WebSuggestions = false;
+        SponsoredSuggestions = false;
+        OnlineEnabled = false;
+        Locked = true;
+      };
+
+      FirefoxHome = {
+        Search = true;
+        TopSites = false;
+        SponsoredTopSites = false;
+        Highlights = false;
+        Stories = false;
+        SponsoredStories = false;
+        Weather = false;
+        Widgets = {
+          Enabled = false;
+        };
+        Locked = true;
+      };
+    };
+
+    preferences = {
+      "browser.crashReports.unsubmittedCheck.enabled" = false;
+      "browser.crashReports.unsubmittedCheck.autoSubmit2" = false;
+      "browser.tabs.crashReporting.sendReport" = false;
+      "browser.tabs.crashReporting.includeURL" = false;
+      "browser.newtabpage.activity-stream.hideLogo" = true;
     };
   };
 
