@@ -60,7 +60,7 @@ in
 	      userSettings = {
           "files.autoSave" = "afterDelay";
           "files.autoSaveDelay" = 1000;
-                "window.autoDetectColorScheme" = false;
+          "window.autoDetectColorScheme" = false;
           "workbench.colorTheme" = "Cursor Dark Midnight";
           "workbench.iconTheme" = "material-icon-theme";
           "java.jdt.ls.java.home" = "${pkgs.jdk25}/lib/openjdk";
@@ -88,7 +88,7 @@ in
         userSettings = {
           "files.autoSave" = "afterDelay";
           "files.autoSaveDelay" = 1000;
-                "window.autoDetectColorScheme" = false;
+          "window.autoDetectColorScheme" = false;
           "workbench.colorTheme" = "Nord";
           "workbench.iconTheme" = "material-icon-theme";
           "java.jdt.ls.java.home" = "${pkgs.jdk25}/lib/openjdk";
@@ -296,7 +296,7 @@ in
         Default = "SearXNG";
         Add = [
           {
-                  Name = "SearXNG";
+            Name = "SearXNG";
             URLTemplate = "http://localhost:8083/search?q={searchTerms}";
             Method = "GET";
             Alias = "@searxng";
