@@ -149,6 +149,7 @@ in
     pkgs.go_1_26
     pkgs.google-cloud-sdk
     pkgs.ripgrep
+    pkgs.act
     # editors
     pkgs.vim
     pkgs.neovim
