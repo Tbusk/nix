@@ -57,7 +57,7 @@ in
       package = null;
       profiles.default = {
         mutableUserSettings = true;
-	      userSettings = {
+        userSettings = {
           "files.autoSave" = "afterDelay";
           "files.autoSaveDelay" = 1000;
           "window.autoDetectColorScheme" = false;
@@ -107,6 +107,18 @@ in
         };
       };
     };
+
+    programs.git = {
+      enable = true;
+        settings = {
+          user = {
+            name = "T";
+            email = "trevor@tbusk.com";
+          };
+
+          init.defaultBranch = "main";
+        };
+    };
   };
 
   fonts.packages = with pkgs; [
@@ -137,6 +149,11 @@ in
     defaultNetwork.settings.dns_enabled = true;
   };
 
+  environment.profileRelativeEnvVars.PKG_CONFIG_PATH = [
+    "/lib/pkgconfig"
+    "/share/pkgconfig"
+  ];
+
   environment.systemPackages = [
     # langs/lsps/sdks/programming tooling
     pkgs.vala
@@ -150,6 +167,22 @@ in
     pkgs.google-cloud-sdk
     pkgs.ripgrep
     pkgs.act
+    pkgs.autoconf
+    pkgs.autoconf-archive
+    pkgs.automake
+    pkgs.libtool
+    pkgs.bison
+    pkgs.flex
+    pkgs.gnum4
+    pkgs.pkg-config
+    pkgs.glib
+    pkgs.glib.dev
+    pkgs.glibc
+    pkgs.glibc.dev
+    pkgs.gobject-introspection
+    pkgs.gobject-introspection.dev
+    pkgs.graphviz
+
     # editors
     pkgs.vim
     pkgs.neovim
@@ -176,6 +209,8 @@ in
         pkief.material-icon-theme
         catppuccin.catppuccin-vsc
         arcticicestudio.nord-visual-studio-code
+        github.vscode-github-actions
+        jnoortheen.nix-ide
       ];
     })
 
@@ -193,6 +228,8 @@ in
         pkief.material-icon-theme
         catppuccin.catppuccin-vsc
         arcticicestudio.nord-visual-studio-code
+        github.vscode-github-actions
+        jnoortheen.nix-ide
       ];
     })
 
@@ -316,8 +353,8 @@ in
       AIControls = {
         Default = {
           Value = "blocked";
-	        Locked = true;
-	      };
+          Locked = true;
+        };
       };
 
       VisualSearchEnabled = false;
@@ -358,6 +395,7 @@ in
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
