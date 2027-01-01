@@ -180,6 +180,8 @@ in
       pkgs.act
       pkgs.google-cloud-sdk
       pkgs.lazygit
+      pkgs.virtualbox
+      pkgs.virt-manager
 
       # editors
       pkgs.vim
@@ -228,9 +230,16 @@ in
 
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
+  home-manager.backupFileExtension = "hm-backup";
 
   home-manager.users.gearv = { lib, pkgs, ... }: {
     home.stateVersion = "26.11";
+
+    dconf.settings = {
+      "org/gnome/terminal/legacy/keybindings" = {
+        paste = "<Control>v";
+      };
+    };
 
     home.activation.installLazyVim = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
             if [ ! -e "$HOME/.config/nvim" ]; then
@@ -244,6 +253,13 @@ in
       package = null;
       profiles.default = {
         mutableUserSettings = true;
+        keybindings = [
+          {
+            key = "ctrl+v";
+            command = "workbench.action.terminal.paste";
+            when = "terminalFocus";
+          }
+        ];
         userSettings = {
           "files.autoSave" = "afterDelay";
           "files.autoSaveDelay" = 1000;
@@ -272,6 +288,13 @@ in
       package = null;
       profiles.default = {
         mutableUserSettings = true;
+        keybindings = [
+          {
+            key = "ctrl+v";
+            command = "workbench.action.terminal.paste";
+            when = "terminalFocus";
+          }
+        ];
         userSettings = {
           "files.autoSave" = "afterDelay";
           "files.autoSaveDelay" = 1000;
@@ -382,6 +405,7 @@ in
       profiles.default = {
         id = 0;
         isDefault = true;
+        path = "8idwhkpw.default";
         settings = {
           "browser.crashReports.unsubmittedCheck.enabled" = false;
           "browser.crashReports.unsubmittedCheck.autoSubmit2" = false;
