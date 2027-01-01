@@ -285,6 +285,7 @@ in
             }
           ];
           "redhat.telemetry.enabled" = false;
+          "workbench.editor.enablePreview" = false;
         };
       };
     };
@@ -320,6 +321,7 @@ in
             }
           ];
           "redhat.telemetry.enabled" = false;
+          "workbench.editor.enablePreview" = false;
         };
       };
     };
