@@ -33,7 +33,7 @@ in
 
   nixpkgs.config.allowUnfree = true;
 
-  environment.systemPackages = [ 
+  environment.systemPackages = [
 
     # languages
     pkgs.clang
@@ -97,87 +97,6 @@ in
     pkgs.git
     pkgs.git-lfs
   ];
-
-  programs.firefox = {
-    enable = true;
-    policies = {
-      ExtensionSettings = {
-        # password manager
-        "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
-          installation_mode = "force_installed";
-        };
-        # ad blocker
-        "uBlock0@raymondhill.net" = {
-          installation_mode = "force_installed";
-        };
-      };
-
-      Homepage = {
-        StartPage = "previous-session";
-      };
-
-      SearchEngines = {
-        Default = "SearXNG";
-        Add = [
-          {
-            Name = "SearXNG";
-            URLTemplate = "http://localhost:8083/search?q={searchTerms}";
-            Method = "GET";
-            Alias = "@searxng";
-          }
-        ];
-      };
-
-      DisableTelemetry = true;
-      DisableFirefoxStudies = true;
-      DisableRemoteImprovements = true;
-
-      AutofillAddressEnabled = false;
-      AutofillCreditCardEnabled = false;
-      DisableFormHistory = true;
-
-      AIControls = {
-        Default = {
-          Value = "blocked";
-          Locked = true;
-        };
-      };
-
-      VisualSearchEnabled = false;
-      UserMessaging = {
-        FirefoxLabs = false;
-      };
-
-      FirefoxSuggest = {
-        WebSuggestions = false;
-        SponsoredSuggestions = false;
-        OnlineEnabled = false;
-        Locked = true;
-      };
-
-      FirefoxHome = {
-        Search = true;
-        TopSites = false;
-        SponsoredTopSites = false;
-        Highlights = false;
-        Stories = false;
-        SponsoredStories = false;
-        Weather = false;
-        Widgets = {
-          Enabled = false;
-        };
-        Locked = true;
-      };
-    };
-
-    preferences = {
-      "browser.crashReports.unsubmittedCheck.enabled" = false;
-      "browser.crashReports.unsubmittedCheck.autoSubmit2" = false;
-      "browser.tabs.crashReporting.sendReport" = false;
-      "browser.tabs.crashReporting.includeURL" = false;
-      "browser.newtabpage.activity-stream.hideLogo" = true;
-    };
-  };
 
   programs.java = {
     enable = true;
@@ -385,6 +304,91 @@ in
         };
 
         init.defaultBranch = "main";
+      };
+    };
+
+    programs.firefox = {
+      enable = true;
+      policies = {
+        ExtensionSettings = {
+          # password manager
+          "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
+            installation_mode = "force_installed";
+          };
+          # ad blocker
+          "uBlock0@raymondhill.net" = {
+            installation_mode = "force_installed";
+          };
+        };
+
+        Homepage = {
+          StartPage = "previous-session";
+        };
+
+        SearchEngines = {
+          Default = "SearXNG";
+          Add = [
+            {
+              Name = "SearXNG";
+              URLTemplate = "http://localhost:8083/search?q={searchTerms}";
+              Method = "GET";
+              Alias = "@searxng";
+            }
+          ];
+        };
+
+        DisableTelemetry = true;
+        DisableFirefoxStudies = true;
+        DisableRemoteImprovements = true;
+
+        AutofillAddressEnabled = false;
+        AutofillCreditCardEnabled = false;
+        DisableFormHistory = true;
+
+        AIControls = {
+          Default = {
+            Value = "blocked";
+            Locked = true;
+          };
+        };
+
+        VisualSearchEnabled = false;
+        UserMessaging = {
+          FirefoxLabs = false;
+        };
+
+        FirefoxSuggest = {
+          WebSuggestions = false;
+          SponsoredSuggestions = false;
+          OnlineEnabled = false;
+          Locked = true;
+        };
+
+        FirefoxHome = {
+          Search = true;
+          TopSites = false;
+          SponsoredTopSites = false;
+          Highlights = false;
+          Stories = false;
+          SponsoredStories = false;
+          Weather = false;
+          Widgets = {
+            Enabled = false;
+          };
+          Locked = true;
+        };
+      };
+
+      profiles.default = {
+        id = 0;
+        isDefault = true;
+        settings = {
+          "browser.crashReports.unsubmittedCheck.enabled" = false;
+          "browser.crashReports.unsubmittedCheck.autoSubmit2" = false;
+          "browser.tabs.crashReporting.sendReport" = false;
+          "browser.tabs.crashReporting.includeURL" = false;
+          "browser.newtabpage.activity-stream.hideLogo" = true;
+        };
       };
     };
   };
