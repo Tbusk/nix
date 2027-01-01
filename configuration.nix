@@ -5,21 +5,21 @@
 { config, pkgs, ... }:
 
 let
-  home-manager = builtins.fetchTarball
-    "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz";
+  home-manager = builtins.fetchTarball "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz";
 in
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      "${home-manager}/nixos"
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    "${home-manager}/nixos"
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.initrd.luks.devices."luks-dc3cfebc-0fa3-43fa-a58a-14a118a4f7ff".device = "/dev/disk/by-uuid/dc3cfebc-0fa3-43fa-a58a-14a118a4f7ff";
+  boot.initrd.luks.devices."luks-dc3cfebc-0fa3-43fa-a58a-14a118a4f7ff".device =
+    "/dev/disk/by-uuid/dc3cfebc-0fa3-43fa-a58a-14a118a4f7ff";
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
@@ -46,10 +46,10 @@ in
     home.stateVersion = "26.11";
 
     home.activation.installLazyVim = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      if [ ! -e "$HOME/.config/nvim" ]; then
-        ${pkgs.git}/bin/git clone --depth 1 https://github.com/LazyVim/starter "$HOME/.config/nvim"
-	      rm -rf "$HOME/.config/nvim/.git"
-      fi
+            if [ ! -e "$HOME/.config/nvim" ]; then
+              ${pkgs.git}/bin/git clone --depth 1 https://github.com/LazyVim/starter "$HOME/.config/nvim"
+      	      rm -rf "$HOME/.config/nvim/.git"
+            fi
     '';
 
     programs.cursor = {
@@ -65,7 +65,7 @@ in
           "workbench.iconTheme" = "material-icon-theme";
           "java.jdt.ls.java.home" = "${pkgs.jdk25}/lib/openjdk";
           "java.configuration.runtimes" = [
-                  {
+            {
               name = "JavaSE-21";
               path = "${pkgs.jdk21}/lib/openjdk";
               default = true;
@@ -93,7 +93,7 @@ in
           "workbench.iconTheme" = "material-icon-theme";
           "java.jdt.ls.java.home" = "${pkgs.jdk25}/lib/openjdk";
           "java.configuration.runtimes" = [
-                  {
+            {
               name = "JavaSE-21";
               path = "${pkgs.jdk21}/lib/openjdk";
               default = true;
@@ -110,14 +110,14 @@ in
 
     programs.git = {
       enable = true;
-        settings = {
-          user = {
-            name = "T";
-            email = "trevor@tbusk.com";
-          };
-
-          init.defaultBranch = "main";
+      settings = {
+        user = {
+          name = "T";
+          email = "trevor@tbusk.com";
         };
+
+        init.defaultBranch = "main";
+      };
     };
   };
 
@@ -133,7 +133,7 @@ in
   };
 
   virtualisation.oci-containers.backend = "podman";
-  
+
   virtualisation.docker = {
     enable = false;
 
@@ -182,10 +182,6 @@ in
     pkgs.gobject-introspection
     pkgs.gobject-introspection.dev
     pkgs.graphviz
-
-    # editors
-    pkgs.vim
-    pkgs.neovim
     pkgs.fd
     pkgs.fzf
     pkgs.lazygit
@@ -194,7 +190,11 @@ in
     pkgs.gnumake
     pkgs.unzip
     pkgs.xclip
+    pkgs.nixfmt
 
+    # editors
+    pkgs.vim
+    pkgs.neovim
 
     (pkgs.vscode-with-extensions.override {
       vscode = pkgs.code-cursor;
@@ -213,7 +213,6 @@ in
         jnoortheen.nix-ide
       ];
     })
-
 
     (pkgs.vscode-with-extensions.override {
       vscode = pkgs.vscodium;
@@ -257,7 +256,7 @@ in
     # browsers
     pkgs.ungoogled-chromium
   ];
-  
+
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "en_US.UTF-8";
     LC_IDENTIFICATION = "en_US.UTF-8";
@@ -305,9 +304,12 @@ in
   users.users."gearv" = {
     isNormalUser = true;
     description = "gearv";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
-    #  thunderbird
+      #  thunderbird
     ];
   };
 
@@ -327,7 +329,7 @@ in
       };
 
       Homepage = {
-	      StartPage = "previous-session";
+        StartPage = "previous-session";
       };
 
       SearchEngines = {
@@ -395,7 +397,6 @@ in
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
