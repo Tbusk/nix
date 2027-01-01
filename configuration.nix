@@ -122,6 +122,15 @@ in
     defaultNetwork.settings.dns_enabled = true;
   };
 
+  virtualisation.oci-containers.containers.search-engine = {
+    image = "docker.io/searxng/searxng:latest";
+    ports = [ "127.0.0.1:8083:8080" ];
+    volumes = [
+      "searxng-config:/etc/searxng"
+      "searxng-cache:/var/cache/searxng"
+    ];  
+  };
+
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "en_US.UTF-8";
     LC_IDENTIFICATION = "en_US.UTF-8";
