@@ -128,7 +128,7 @@ in
     volumes = [
       "searxng-config:/etc/searxng"
       "searxng-cache:/var/cache/searxng"
-    ];  
+    ];
   };
 
   i18n.extraLocaleSettings = {
@@ -179,9 +179,6 @@ in
 
       # clipboard
       pkgs.xclip
-
-      # browsers
-      pkgs.ungoogled-chromium
 
       # software dev
       pkgs.podman-desktop
@@ -339,6 +336,11 @@ in
       };
     };
 
+    programs.chromium = {
+      enable = true;
+      package = pkgs.chromium;
+    };
+
     programs.firefox = {
       enable = true;
       policies = {
@@ -429,4 +431,56 @@ in
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
   ];
+
+  programs.chromium = {
+    enable = true;
+    extensions = [
+      "ddkjiahejlhfcafbddmgiahcphecmpfh" # uBlock Origin Lite
+      "jnbbnacmeggbgdjgaoojpmhdlkkpblgi" # wakatime
+    ];
+    defaultSearchProviderEnabled = true;
+    defaultSearchProviderSearchURL = "http://localhost:8083/search?q={searchTerms}";
+    extraOpts = {
+      DefaultSearchProviderName = "SearXNG";
+      DefaultSearchProviderKeyword = "@searxng";
+      RestoreOnStartup = 1;
+
+      # reporting / Google services
+      MetricsReportingEnabled = false;
+      UrlKeyedAnonymizedDataCollectionEnabled = false;
+      CloudReportingEnabled = false;
+      DomainReliabilityAllowed = false;
+      SafeBrowsingProtectionLevel = 0;
+      SpellCheckServiceEnabled = false;
+      TranslateEnabled = false;
+      AlternateErrorPagesEnabled = false;
+      NetworkPredictionOptions = 2;
+      PasswordLeakDetectionEnabled = false;
+
+      # account / sync / AI
+      BrowserSignin = 0;
+      SyncDisabled = true;
+      GenAiDefaultSettings = 2;
+
+      # search / new tab / shopping
+      SearchSuggestEnabled = false;
+      NTPCardsVisible = false;
+      PromotionalTabsEnabled = false;
+      ShoppingListEnabled = false;
+      PaymentMethodQueryEnabled = false;
+      LensDesktopNTPSearchEnabled = false;
+
+      # privacy / background
+      BlockThirdPartyCookies = true;
+      BackgroundModeEnabled = false;
+      DefaultBrowserSettingEnabled = false;
+
+      AutofillSettings = [
+        {
+          url_pattern = "*";
+          blocked_types = [ "all" ];
+        }
+      ];
+    };
+  };
 }
