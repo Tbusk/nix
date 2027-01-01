@@ -1,7 +1,3 @@
-# Edit this configuration file to define what should be installed on
-# your system. Help is available in the configuration.nix(5) man page, on
-# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
-
 { config, pkgs, ... }:
 
 let
@@ -9,7 +5,6 @@ let
 in
 {
   imports = [
-    # Include the results of the hardware scan.
     ./hardware-configuration.nix
     "${home-manager}/nixos"
   ];
@@ -221,12 +216,8 @@ in
   };
 
   services.xserver.enable = true;
-
-  # Enable the Cinnamon Desktop Environment.
   services.xserver.displayManager.lightdm.enable = true;
   services.xserver.desktopManager.cinnamon.enable = true;
-
-  # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
     variant = "";
@@ -254,6 +245,7 @@ in
       pkgs.ivpn
       pkgs.ivpn-ui
       pkgs.ivpn-service
+
       # games
       pkgs.steam
 
@@ -315,7 +307,6 @@ in
     ];
   };
 
-  # home manager management
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
 
