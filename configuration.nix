@@ -2,6 +2,53 @@
 
 let
   home-manager = builtins.fetchTarball "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz";
+
+  vscode-profile = {
+    mutableUserSettings = true;
+    keybindings = [
+      {
+        key = "ctrl+v";
+        command = "workbench.action.terminal.paste";
+        when = "terminalFocus";
+      }
+    ];
+    userSettings = {
+      "files.autoSave" = "afterDelay";
+      "files.autoSaveDelay" = 1000;
+      "window.autoDetectColorScheme" = false;
+      "workbench.colorTheme" = "Nord";
+      "workbench.iconTheme" = "material-icon-theme";
+      "java.jdt.ls.java.home" = "${pkgs.jdk25}/lib/openjdk";
+      "java.configuration.runtimes" = [
+        {
+          name = "JavaSE-21";
+          path = "${pkgs.jdk21}/lib/openjdk";
+          default = true;
+        }
+        {
+          name = "JavaSE-25";
+          path = "${pkgs.jdk25}/lib/openjdk";
+        }
+      ];
+      "redhat.telemetry.enabled" = false;
+    };
+  };
+
+  vscode-extensions = with pkgs.vscode-extensions; [
+    redhat.java
+    vscjava.vscode-java-debug
+    vscjava.vscode-gradle
+    vscjava.vscode-java-dependency
+    vscjava.vscode-java-test
+    vscjava.vscode-maven
+    wakatime.vscode-wakatime
+    pkief.material-icon-theme
+    catppuccin.catppuccin-vsc
+    arcticicestudio.nord-visual-studio-code
+    github.vscode-github-actions
+    jnoortheen.nix-ide
+  ];
+
 in
 {
   imports = [
@@ -178,8 +225,6 @@ in
       pkgs.act
       pkgs.google-cloud-sdk
       pkgs.lazygit
-      pkgs.virtualbox
-      pkgs.virt-manager
 
       # editors
       pkgs.vim
@@ -187,38 +232,12 @@ in
 
       (pkgs.vscode-with-extensions.override {
         vscode = pkgs.code-cursor;
-        vscodeExtensions = with pkgs.vscode-extensions; [
-          redhat.java
-          vscjava.vscode-java-debug
-          vscjava.vscode-gradle
-          vscjava.vscode-java-dependency
-          vscjava.vscode-java-test
-          vscjava.vscode-maven
-          wakatime.vscode-wakatime
-          pkief.material-icon-theme
-          catppuccin.catppuccin-vsc
-          arcticicestudio.nord-visual-studio-code
-          github.vscode-github-actions
-          jnoortheen.nix-ide
-        ];
+        vscodeExtensions = vscode-extensions;
       })
 
       (pkgs.vscode-with-extensions.override {
         vscode = pkgs.vscodium;
-        vscodeExtensions = with pkgs.vscode-extensions; [
-          redhat.java
-          vscjava.vscode-java-debug
-          vscjava.vscode-gradle
-          vscjava.vscode-java-dependency
-          vscjava.vscode-java-test
-          vscjava.vscode-maven
-          wakatime.vscode-wakatime
-          pkief.material-icon-theme
-          catppuccin.catppuccin-vsc
-          arcticicestudio.nord-visual-studio-code
-          github.vscode-github-actions
-          jnoortheen.nix-ide
-        ];
+        vscodeExtensions = vscode-extensions;
       })
 
       # notes
@@ -232,20 +251,6 @@ in
 
   home-manager.users.gearv = { lib, pkgs, ... }: {
     home.stateVersion = "26.11";
-
-    services.podman = {
-      enable = true;
-      autoUpdate.enable = false;
-      containers.search-engine = {
-        image = "docker.io/searxng/searxng:latest";
-        ports = [ "127.0.0.1:8083:8080" ];
-        volumes = [
-          "searxng-config:/etc/searxng"
-          "searxng-cache:/var/cache/searxng"
-        ];
-        extraConfig.Container.Pull = "missing";
-      };
-    };
 
     dconf.settings = {
       "org/gnome/terminal/legacy/keybindings" = {
@@ -263,87 +268,13 @@ in
     programs.cursor = {
       enable = true;
       package = null;
-      profiles.default = {
-        mutableUserSettings = true;
-        keybindings = [
-          {
-            key = "ctrl+v";
-            command = "workbench.action.terminal.paste";
-            when = "terminalFocus";
-          }
-        ];
-        userSettings = {
-          "files.autoSave" = "afterDelay";
-          "files.autoSaveDelay" = 1000;
-          "window.autoDetectColorScheme" = false;
-          "workbench.colorTheme" = "Cursor Dark Midnight";
-          "workbench.iconTheme" = "material-icon-theme";
-          "java.jdt.ls.java.home" = "${pkgs.jdk25}/lib/openjdk";
-          "java.configuration.runtimes" = [
-            {
-              name = "JavaSE-21";
-              path = "${pkgs.jdk21}/lib/openjdk";
-              default = true;
-            }
-            {
-              name = "JavaSE-25";
-              path = "${pkgs.jdk25}/lib/openjdk";
-            }
-          ];
-          "redhat.telemetry.enabled" = false;
-          "workbench.editor.enablePreview" = false;
-          "files.associations" = {
-            "Makefile.am" = "makefile";
-            "Makefile.in" = "makefile";
-            "Makefile.common" = "makefile";
-            "*.am" = "makefile";
-            "configure.ac" = "makefile";
-          };
-        };
-      };
+      profiles.default = vscode-profile;
     };
 
     programs.vscodium = {
       enable = true;
       package = null;
-      profiles.default = {
-        mutableUserSettings = true;
-        keybindings = [
-          {
-            key = "ctrl+v";
-            command = "workbench.action.terminal.paste";
-            when = "terminalFocus";
-          }
-        ];
-        userSettings = {
-          "files.autoSave" = "afterDelay";
-          "files.autoSaveDelay" = 1000;
-          "window.autoDetectColorScheme" = false;
-          "workbench.colorTheme" = "Nord";
-          "workbench.iconTheme" = "material-icon-theme";
-          "java.jdt.ls.java.home" = "${pkgs.jdk25}/lib/openjdk";
-          "java.configuration.runtimes" = [
-            {
-              name = "JavaSE-21";
-              path = "${pkgs.jdk21}/lib/openjdk";
-              default = true;
-            }
-            {
-              name = "JavaSE-25";
-              path = "${pkgs.jdk25}/lib/openjdk";
-            }
-          ];
-          "redhat.telemetry.enabled" = false;
-          "workbench.editor.enablePreview" = false;
-          "files.associations" = {
-            "Makefile.am" = "makefile";
-            "Makefile.in" = "makefile";
-            "Makefile.common" = "makefile";
-            "*.am" = "makefile";
-            "configure.ac" = "makefile";
-          };
-        };
-      };
+      profiles.default = vscode-profile;
     };
 
     programs.git = {
