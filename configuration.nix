@@ -286,6 +286,13 @@ in
           ];
           "redhat.telemetry.enabled" = false;
           "workbench.editor.enablePreview" = false;
+          "files.associations" = {
+            "Makefile.am" = "makefile";
+            "Makefile.in" = "makefile";
+            "Makefile.common" = "makefile";
+            "*.am" = "makefile";
+            "configure.ac" = "makefile";
+          };
         };
       };
     };
@@ -322,6 +329,13 @@ in
           ];
           "redhat.telemetry.enabled" = false;
           "workbench.editor.enablePreview" = false;
+          "files.associations" = {
+            "Makefile.am" = "makefile";
+            "Makefile.in" = "makefile";
+            "Makefile.common" = "makefile";
+            "*.am" = "makefile";
+            "configure.ac" = "makefile";
+          };
         };
       };
     };
