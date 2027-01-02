@@ -47,6 +47,9 @@ let
     arcticicestudio.nord-visual-studio-code
     github.vscode-github-actions
     jnoortheen.nix-ide
+    github.vscode-pull-request-github
+    waderyan.gitblame
+    prince781.vala
   ];
 
 in
